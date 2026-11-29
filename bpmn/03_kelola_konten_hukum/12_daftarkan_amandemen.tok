@@ -20,8 +20,8 @@ pool p "Daftarkan Amandemen" process=daftarkan_amandemen
   catch setuju "Admin menyetujui hasil" message="Persetujuan konsolidasi"
   service status "Perbarui Status Keberlakuan"
   end selesai "Amandemen terdaftar" message="Konfirmasi amandemen terdaftar"
-  store d_riw "Riwayat Perubahan UU"
   store d_uu "Undang-Undang"
+  store d_riw "Riwayat Perubahan UU"
 
 pool admin "Admin"
 

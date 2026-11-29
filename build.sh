@@ -26,6 +26,12 @@ if [ "$1" = "layout" ]; then
 	while ! build_tok "$name.tok"; do
 		vim "$name.tok"
 	done
-else
+elif [ "$1" = "all" ]; then
 	build_all_toks
+else
+	if [ -z "$1" ]; then
+		echo "Expected 'layout' or 'all' command"
+	else
+		echo "Invalid command '$1', expected 'layout' or 'all'"
+	fi
 fi

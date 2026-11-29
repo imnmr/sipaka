@@ -1,7 +1,7 @@
 tok-layout 1
 p 160 80 1020 370
 mulai 220 132 36 36
-mulai/label 193 102 89 27
+mulai/label 190 102 96 27
 auth 306 110 100 80
 izin 456 125 50 50
 izin/label 453 95 56 27
@@ -36,14 +36,14 @@ f-simpan-riwayat 906 150 956 150
 f-riwayat-selesai 1056 150 1106 150
 f-pesan-perbaiki 781 360 819 360
 admin 160 490 1020 70
-m-admin-mulai 238 490 238 168
-m-admin-mulai/label 239 346 81 27
 simpan-doa-1 887 190 921 235
 riwayat-doa-2 1000 190 1027 235
-m-selesai-admin 1124 168 1124 490
-m-selesai-admin/label 1063 393 56 40
+m-admin-mulai 238 490 238 168
+m-admin-mulai/label 239 346 81 27
 m-tolak-admin 481 298 481 490
 m-tolak-admin/label 486 353 74 14
+m-selesai-admin 1124 168 1124 490
+m-selesai-admin/label 1063 393 56 40
 m-pesan-admin 731 400 731 490
 m-pesan-admin/label 636 457 90 27
 m-admin-perbaiki 869 490 869 400

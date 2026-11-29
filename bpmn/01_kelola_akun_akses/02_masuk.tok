@@ -1,4 +1,4 @@
-tok 0.5 "Masuk (Kelola Akun & Akses)"
+tok 0.1 "Masuk (Kelola Akun & Akses)"
 
 pool p "Masuk" process=masuk
   start mulai "Kredensial diterima" message="Kredensial login"

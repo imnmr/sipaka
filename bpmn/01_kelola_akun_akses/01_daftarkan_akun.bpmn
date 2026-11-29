@@ -75,7 +75,7 @@
       <bpmndi:BPMNShape id="mulai_di" bpmnElement="mulai">
         <dc:Bounds x="220" y="132" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="239" y="171" width="56" height="40" />
+          <dc:Bounds x="187" y="103" width="101" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="val_di" bpmnElement="val">
@@ -84,7 +84,7 @@
       <bpmndi:BPMNShape id="valid_di" bpmnElement="valid" isMarkerVisible="true">
         <dc:Bounds x="456" y="125" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="429" y="94" width="103" height="27" />
+          <dc:Bounds x="429" y="96" width="103" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="buat_di" bpmnElement="buat">
@@ -96,7 +96,7 @@
       <bpmndi:BPMNShape id="sukses_di" bpmnElement="sukses">
         <dc:Bounds x="856" y="132" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="879" y="171" width="46" height="40" />
+          <dc:Bounds x="832" y="103" width="83" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pesan_di" bpmnElement="pesan">
@@ -153,8 +153,8 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f-ulang-val_di" bpmnElement="f-ulang-val">
         <di:waypoint x="756" y="240" />
-        <di:waypoint x="756" y="210" />
-        <di:waypoint x="356" y="210" />
+        <di:waypoint x="756" y="216" />
+        <di:waypoint x="356" y="216" />
         <di:waypoint x="356" y="190" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f-val-valid_di" bpmnElement="f-val-valid">
@@ -173,7 +173,7 @@
         <di:waypoint x="481" y="280" />
         <di:waypoint x="556" y="280" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="489" y="265" width="28" height="14" />
+          <dc:Bounds x="486" y="188" width="28" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f-buat-peran_di" bpmnElement="f-buat-peran">

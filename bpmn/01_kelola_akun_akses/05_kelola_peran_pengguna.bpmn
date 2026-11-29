@@ -69,7 +69,7 @@
       <bpmndi:BPMNShape id="mulai_di" bpmnElement="mulai">
         <dc:Bounds x="220" y="132" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="244" y="171" width="56" height="53" />
+          <dc:Bounds x="185" y="102" width="106" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="auth_di" bpmnElement="auth">
@@ -78,7 +78,7 @@
       <bpmndi:BPMNShape id="izin_di" bpmnElement="izin" isMarkerVisible="true">
         <dc:Bounds x="456" y="125" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="436" y="103" width="90" height="14" />
+          <dc:Bounds x="436" y="109" width="90" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="aksi_di" bpmnElement="aksi" isMarkerVisible="true">
@@ -96,7 +96,7 @@
       <bpmndi:BPMNShape id="selesai_di" bpmnElement="selesai">
         <dc:Bounds x="1056" y="132" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1013" y="171" width="56" height="40" />
+          <dc:Bounds x="1020" y="102" width="107" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="tolak_di" bpmnElement="tolak">

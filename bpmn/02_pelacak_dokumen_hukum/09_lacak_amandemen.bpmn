@@ -316,7 +316,7 @@
       <bpmndi:BPMNShape id="s1_di" bpmnElement="s1">
         <dc:Bounds x="1762" y="407" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1757" y="369" width="46" height="40" />
+          <dc:Bounds x="1738" y="378" width="83" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="s2_di" bpmnElement="s2">
@@ -452,7 +452,7 @@
         <di:waypoint x="1664" y="490" />
         <di:waypoint x="1664" y="438" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1415" y="495" width="47" height="27" />
+          <dc:Bounds x="1413" y="495" width="65" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m-user-graf_di" bpmnElement="m-user-graf">
