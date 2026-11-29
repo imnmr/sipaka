@@ -55,10 +55,29 @@
     numbering("1.1", h, ..nums)
   }
 )
+#show figure: set block(breakable: true)
+#show figure.where(kind: image): set figure(supplement: "Gambar")
+#show figure.where(kind: table): set figure(supplement: "Tabel")
+#show figure.where(kind: table): set figure.caption(position: top)
 #show figure.caption: it => [
   #set text(size: 0.9em)
   #it.supplement #it.counter.display(it.numbering). #it.body
 ]
+
+#set table(
+  inset: (0.6em, 0.6em),
+  stroke: 0.5pt + luma(180),
+  align: (x, y) => {
+    if y == 0 { center + horizon } else { left }
+  }
+)
+#show table: set text(size: 11pt)
+#show table: set par(leading: 0.65em, justify: false)
+
+#set table.cell(breakable: false)
+#show table.cell.where(y: 0): strong
+
+#set table.header(repeat: false)
 
 // =============================================================================
 
@@ -86,7 +105,6 @@ Struktur modul proyek kami dibagi menjadi 8 bagian utama, yakni _Kelola Akun & A
 #figure(
   image("module/00_sipaka.svg", width: 100%),
   caption: [Struktur modul utama SIPAKA.],
-  supplement: "Gambar",
 )
 
 Modul-modul tersebut disusun berdasarkan kategori konten yang dikelola dan menggambarkan proses-proses pada aplikasi SIPAKA secara umum dan dari segi sistem.
@@ -117,7 +135,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("module/01_kelola_akun_akses.svg", width: 100%),
     caption: [Struktur modul Kelola Akun & Akses.],
-    supplement: "Gambar",
   )
 
   #pagebreak(weak: true)
@@ -135,7 +152,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("module/02_pelacak_dokumen_hukum.svg", width: 100%),
     caption: [Struktur modul Pelacak Dokumen Hukum.],
-    supplement: "Gambar",
   )
 
   #pagebreak(weak: true)
@@ -152,7 +168,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("module/03_kelola_konten_hukum.svg", width: 80%),
     caption: [Struktur modul Kelola Konten Hukum.],
-    supplement: "Gambar",
   )
 
   #pagebreak(weak: true)
@@ -172,7 +187,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("module/04_forum_diskusi_kasus.svg", width: 100%),
     caption: [Struktur modul Forum Diskusi Kasus.],
-    supplement: "Gambar",
   )
 
   #pagebreak(weak: true)
@@ -186,9 +200,8 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   - Submodul _Kelola Reputasi_ mengelola pemberian poin reputasi berdasarkan aktivitas pengguna serta mengevaluasi kelayakan pengguna untuk memperoleh lencana prestasi.
 
   #figure(
-    image("module/05_kelola_profil.svg", width: 75%),
+    image("module/05_kelola_profil.svg", width: 73%),
     caption: [Struktur modul Kelola Profil.],
-    supplement: "Gambar",
   )
 
   #pagebreak(weak: true)
@@ -206,7 +219,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("module/06_kelola_repositori.svg", width: 100%),
     caption: [Struktur modul Kelola Repositori.],
-    supplement: "Gambar",
   )
 
   #pagebreak(weak: true)
@@ -222,7 +234,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("module/07_glosarium_latin.svg", width: 100%),
     caption: [Struktur modul Glosarium Latin.],
-    supplement: "Gambar",
   )
 
   #pagebreak(weak: true)
@@ -240,7 +251,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("module/08_asisten_riset_ai.svg", width: 100%),
     caption: [Struktur modul Asisten Riset AI.],
-    supplement: "Gambar",
   )
 ]
 
@@ -258,15 +268,13 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/01_kelola_akun_akses/01_daftarkan_akun.svg"),
     caption: [Alur BPMN untuk proses _Daftarkan Akun_.],
-    supplement: "Gambar",
   )
 
   === Masuk
 
   #figure(
-    image("bpmn/01_kelola_akun_akses/02_masuk.svg"),
+    image("bpmn/01_kelola_akun_akses/02_masuk.svg", width: 93%),
     caption: [Alur BPMN untuk proses _Masuk_.],
-    supplement: "Gambar",
   )
 
   === Keluar
@@ -274,7 +282,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/01_kelola_akun_akses/03_keluar.svg"),
     caption: [Alur BPMN untuk proses _Keluar_.],
-    supplement: "Gambar",
   )
 
   === Otorisasi Akses
@@ -282,7 +289,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/01_kelola_akun_akses/04_otorisasi_akses.svg"),
     caption: [Alur BPMN untuk proses _Otorisasi Akses_.],
-    supplement: "Gambar",
   )
 
   === Kelola Peran Pengguna
@@ -290,7 +296,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/01_kelola_akun_akses/05_kelola_peran_pengguna.svg"),
     caption: [Alur BPMN untuk proses _Kelola Peran Pengguna_.],
-    supplement: "Gambar",
   )
 
   == Pelacak Dokumen Hukum
@@ -300,7 +305,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/02_pelacak_dokumen_hukum/06_cari_undang_undang.svg"),
     caption: [Alur BPMN untuk proses _Cari Undang-Undang_.],
-    supplement: "Gambar",
   )
 
   === Lihat Detail Undang-Undang
@@ -308,7 +312,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/02_pelacak_dokumen_hukum/07_lihat_detail_undang_undang.svg"),
     caption: [Alur BPMN untuk proses _Lihat Detail Undang-Undang_.],
-    supplement: "Gambar",
   )
 
   === Baca Teks Undang-Undang
@@ -316,7 +319,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/02_pelacak_dokumen_hukum/08_baca_teks_undang_undang.svg"),
     caption: [Alur BPMN untuk proses _Baca Teks Undang-Undang_.],
-    supplement: "Gambar",
   )
 
   === Lacak Amandemen
@@ -324,15 +326,13 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/02_pelacak_dokumen_hukum/09_lacak_amandemen.svg"),
     caption: [Alur BPMN untuk proses _Lacak Amandemen_.],
-    supplement: "Gambar",
   )
 
   === Anotasi Teks Undang-Undang
 
   #figure(
-    image("bpmn/02_pelacak_dokumen_hukum/10_anotasi_teks_undang_undang.svg"),
+    image("bpmn/02_pelacak_dokumen_hukum/10_anotasi_teks_undang_undang.svg", width: 93%),
     caption: [Alur BPMN untuk proses _Anotasi Teks Undang-Undang_.],
-    supplement: "Gambar",
   )
 
   == Kelola Konten Hukum
@@ -342,7 +342,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/03_kelola_konten_hukum/11_impor_dokumen_uu.svg"),
     caption: [Alur BPMN untuk proses _Impor Dokumen UU_.],
-    supplement: "Gambar",
   )
 
   === Daftarkan Amandemen
@@ -350,7 +349,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/03_kelola_konten_hukum/12_daftarkan_amandemen.svg"),
     caption: [Alur BPMN untuk proses _Daftarkan Amandemen_.],
-    supplement: "Gambar",
   )
 
   === Ubah Metadata UU
@@ -358,7 +356,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/03_kelola_konten_hukum/13_ubah_metadata_uu.svg"),
     caption: [Alur BPMN untuk proses _Ubah Metadata UU_.],
-    supplement: "Gambar",
   )
 
   === Hapus Dokumen UU
@@ -366,7 +363,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/03_kelola_konten_hukum/14_hapus_dokumen_uu.svg"),
     caption: [Alur BPMN untuk proses _Hapus Dokumen UU_.],
-    supplement: "Gambar",
   )
 
   == Forum Diskusi Kasus
@@ -376,7 +372,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/04_forum_diskusi_kasus/15_jelajahi_diskusi.svg"),
     caption: [Alur BPMN untuk proses _Jelajahi Diskusi_.],
-    supplement: "Gambar",
   )
 
   === Buat _Thread_ Diskusi
@@ -384,7 +379,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/04_forum_diskusi_kasus/16_buat_thread_diskusi.svg"),
     caption: [Alur BPMN untuk proses _Buat _Thread_ Diskusi_.],
-    supplement: "Gambar",
   )
 
   === Lihat _Thread_ Diskusi
@@ -392,7 +386,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/04_forum_diskusi_kasus/17_lihat_thread_diskusi.svg"),
     caption: [Alur BPMN untuk proses _Lihat _Thread_ Diskusi_.],
-    supplement: "Gambar",
   )
 
   === Kirim Komentar
@@ -400,7 +393,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/04_forum_diskusi_kasus/18_kirim_komentar.svg"),
     caption: [Alur BPMN untuk proses _Kirim Komentar_.],
-    supplement: "Gambar",
   )
 
   === Upvote Komentar
@@ -408,7 +400,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/04_forum_diskusi_kasus/19_upvote_komentar.svg"),
     caption: [Alur BPMN untuk proses _Upvote Komentar_.],
-    supplement: "Gambar",
   )
 
   === Verifikasi Argumen
@@ -416,7 +407,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/04_forum_diskusi_kasus/20_verifikasi_argumen.svg"),
     caption: [Alur BPMN untuk proses _Verifikasi Argumen_.],
-    supplement: "Gambar",
   )
 
   === Moderasi Konten
@@ -424,7 +414,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/04_forum_diskusi_kasus/21_moderasi_konten.svg"),
     caption: [Alur BPMN untuk proses _Moderasi Konten_.],
-    supplement: "Gambar",
   )
 
   == Kelola Profil
@@ -434,7 +423,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/05_kelola_profil/22_lihat_profil.svg"),
     caption: [Alur BPMN untuk proses _Lihat Profil_.],
-    supplement: "Gambar",
   )
 
   === Ubah Profil
@@ -442,7 +430,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/05_kelola_profil/23_ubah_profil.svg"),
     caption: [Alur BPMN untuk proses _Ubah Profil_.],
-    supplement: "Gambar",
   )
 
   === Kelola Reputasi
@@ -450,7 +437,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/05_kelola_profil/24_kelola_reputasi.svg"),
     caption: [Alur BPMN untuk proses _Kelola Reputasi_.],
-    supplement: "Gambar",
   )
 
   == Kelola Repositori
@@ -460,7 +446,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/06_kelola_repositori/25_tambah_entri_repositori.svg"),
     caption: [Alur BPMN untuk proses _Tambah Entri Repositori_.],
-    supplement: "Gambar",
   )
 
   === Jelajahi Repositori
@@ -468,7 +453,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/06_kelola_repositori/26_jelajahi_repositori.svg"),
     caption: [Alur BPMN untuk proses _Jelajahi Repositori_.],
-    supplement: "Gambar",
   )
 
   === Ubah Entri Repositori
@@ -476,7 +460,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/06_kelola_repositori/27_ubah_entri_repositori.svg"),
     caption: [Alur BPMN untuk proses _Ubah Entri Repositori_.],
-    supplement: "Gambar",
   )
 
   === Hapus Entri Repositori
@@ -484,7 +467,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/06_kelola_repositori/28_hapus_entri_repositori.svg"),
     caption: [Alur BPMN untuk proses _Hapus Entri Repositori_.],
-    supplement: "Gambar",
   )
 
   === Atur Visibilitas Entri
@@ -492,7 +474,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/06_kelola_repositori/29_atur_visibilitas_entri.svg"),
     caption: [Alur BPMN untuk proses _Atur Visibilitas Entri_.],
-    supplement: "Gambar",
   )
 
   == Glosarium Latin
@@ -502,7 +483,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/07_glosarium_latin/30_deteksi_istilah_latin.svg"),
     caption: [Alur BPMN untuk proses _Deteksi Istilah Latin_.],
-    supplement: "Gambar",
   )
 
   === Tampilkan Popup Istilah
@@ -510,7 +490,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/07_glosarium_latin/31_tampilkan_popup_istilah.svg"),
     caption: [Alur BPMN untuk proses _Tampilkan Popup Istilah_.],
-    supplement: "Gambar",
   )
 
   === Kelola Glosarium
@@ -518,7 +497,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/07_glosarium_latin/32_kelola_glosarium.svg"),
     caption: [Alur BPMN untuk proses _Kelola Glosarium_.],
-    supplement: "Gambar",
   )
 
   == Asisten Riset AI
@@ -528,7 +506,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/08_asisten_riset_ai/33_tangani_permintaan_ai.svg"),
     caption: [Alur BPMN untuk proses _Tangani Permintaan AI_.],
-    supplement: "Gambar",
   )
 
   === Jelaskan Undang-Undang
@@ -536,15 +513,13 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/08_asisten_riset_ai/34_jelaskan_undang_undang.svg"),
     caption: [Alur BPMN untuk proses _Jelaskan Undang-Undang_.],
-    supplement: "Gambar",
   )
 
-  === Cari Dengan AI
+  === Cari dengan AI
 
   #figure(
     image("bpmn/08_asisten_riset_ai/35_cari_dengan_ai.svg"),
-    caption: [Alur BPMN untuk proses _Cari Dengan AI_.],
-    supplement: "Gambar",
+    caption: [Alur BPMN untuk proses _Cari dengan AI_.],
   )
 
   === Temukan Kasus Serupa
@@ -552,7 +527,6 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/08_asisten_riset_ai/36_temukan_kasus_serupa.svg"),
     caption: [Alur BPMN untuk proses _Temukan Kasus Serupa_.],
-    supplement: "Gambar",
   )
 
   === Laporkan Jawaban AI Keliru
@@ -560,14 +534,141 @@ Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan
   #figure(
     image("bpmn/08_asisten_riset_ai/37_laporkan_jawaban_ai_keliru.svg"),
     caption: [Alur BPMN untuk proses _Laporkan Jawaban AI Keliru_.],
-    supplement: "Gambar",
   )
 ]
 
-= Skenario _Testing_
+#page(flipped: true)[
+  = Skenario _Testing_
 
-TODO
+  Kami meninjau secara statis kebutuhan dan kasus uji SIPAKA, tanpa menjalankan aplikasi dan tanpa memeriksa kode.
+  Tinjauan ini bertujuan mencari cakupan yang hilang, hasil yang diharapkan yang salah atau tidak lengkap, skenario pengujian yang ambigu, kondisi batas yang terlewat, dan skenario tambahan.
 
-= Desain Antarmuka
+  == Persyaratan yang Diamati
+
+  #let testing = json("testing.json")
+
+  #figure(
+    caption: [Daftar persyaratan yang diamati.],
+    table(
+      columns: (auto, auto, auto, auto),
+      align: (x, y) => {
+        if y == 0 or x == 0 or x == 2 { center + horizon } else { left }
+      },
+      table.header([ID], [Kebutuhan], [Kasus Uji Tercakup], [Catatan Tinjauan]),
+      ..testing.persyaratan_yang_diamati.map(row => (
+        row.id,
+        row.kebutuhan,
+        row.kasus_uji_tercakup.join(", "),
+        row.catatan_tinjauan,
+      ).map(col => eval(col, mode: "markup"))).flatten(),
+    ),
+  )
+
+  #pagebreak(weak: true)
+  == Skenario Uji
+
+  #figure(
+    caption: [Daftar skenario uji.],
+    table(
+      columns: (auto, auto, auto, auto),
+      align: (x, y) => {
+        if y == 0 or x == 0 { center + horizon } else { left }
+      },
+      table.header([ID], [Skenario Uji], [Hasil yang Diharapkan], [Penilaian]),
+      ..testing.skenario_uji.map(row => (
+        row.id,
+        row.skenario_uji,
+        row.hasil_yang_diharapkan,
+        row.penilaian_komentar_penguji,
+      ).map(col => eval(col, mode: "markup"))).flatten(),
+    ),
+  )
+
+  #pagebreak(weak: true)
+  == Temuan _Static Review_
+
+  #figure(
+    caption: [Temuan _static review_.],
+    table(
+      columns: (auto, 0.4fr, 0.4fr, 1fr, 1fr),
+      align: (x, y) => {
+        if y == 0 or x <= 2 { center + horizon } else { left }
+      },
+      table.header([ID], [Kebutuhan / Kasus Uji Terkait], [Tipe Temuan], [Deskripsi], [Saran Perbaikan]),
+      ..testing.temuan_static_review.map(row => (
+        row.id,
+        row.kebutuhan_kasus_uji_terkait,
+        row.tipe_temuan,
+        row.deskripsi,
+        row.saran_perbaikan,
+      ).map(col => eval(col, mode: "markup"))).flatten(),
+    ),
+  )
+
+  #pagebreak(weak: true)
+  == Tambahan Skenario Uji
+
+  #figure(
+    caption: [Tambahan skenario uji.],
+    table(
+      columns: (auto, 0.3fr, 1fr, 1fr),
+      align: (x, y) => {
+        if y == 0 or x <= 1 { center + horizon } else { left }
+      },
+      table.header([ID], [Kebutuhan Terkait], [Skenario / Kondisi Uji yang Diusulkan], [Hasil yang Diharapkan]),
+      ..testing.tambahan_skenario_uji.map(row => (
+        row.id,
+        row.kebutuhan_terkait,
+        row.skenario_kondisi_uji_yang_diusulkan,
+        row.hasil_yang_diharapkan,
+      ).map(col => eval(col, mode: "markup"))).flatten(),
+    ),
+  )
+
+  #pagebreak(weak: true)
+  == Hasil Tinjauan dan Rekomendasi
+
+  #figure(
+    caption: [Daftar hasil tinjauan.],
+    table(
+      columns: (0.4fr, 1fr),
+      table.header([Tinjauan Pertanyaan], [Kesimpulan dan Catatan]),
+      ..testing.hasil_tinjauan.map(row => (
+        row.pertanyaan,
+        row.kesimpulan_dan_catatan,
+      ).map(col => eval(col, mode: "markup"))).flatten(),
+    ),
+  )
+
+  Berdasarkan hasil tinjauan di atas, proyek disarankan untuk belum memasuki tahap eksekusi karena skenario uji masih perlu direvisi.
+  Selain itu, kebutuhan proyek perlu dijelaskan lebih detail karena beberapa nilai belum ditetapkan, seperti batas percobaan _login_, durasi penguncian, syarat lencana prestasi, dan besar kuota AI.
+]
+
+== Refleksi
+
++ *Apa isu terpenting yang berhasil diidentifikasi? Mengapa?*
+
+  Isu terpenting yang ditemukan adalah lima kasus uji yang hasil yang diharapkannya bertentangan dengan kebutuhan pada TC02, TC12, TC13, TC16, dan TC20.
+  Dari kelimanya, TC12 dan TC13 paling penting karena menyangkut dokumen UU itu sendiri.
+  TC12 mengharapkan status keberlakuan langsung diperbarui, padahal R8 mewajibkan hasil konsolidasi ditinjau dan disetujui Admin terlebih dahulu.
+  TC13 mengharapkan dokumen UU langsung terhapus, padahal R8 mewajibkan pemeriksaan keterkaitan dengan _thread_ diskusi, anotasi, dan riwayat perubahan UU, serta konfirmasi admin.
+
+  Kasus uji seperti ini menyesatkan karena perilaku yang menyimpang dari kebutuhan dinyatakan benar. Selain itu, cakupan pengujian masih parsial.
+  Setiap kebutuhan memiliki minimal satu kasus uji, tetapi banyak alur belum teruji, antara lain masuk dengan kredensial valid (F21), Kelola Peran Pengguna (F02), dan Moderasi Konten (F08).
+
++ *Bagaimana _static testing_ dapat menekan biaya atau upaya pengembangan perangkat lunak?*
+
+  _Static black-box testing_ memungkinkan tim menemukan cacat logika bisnis, kesalahan pemahaman kebutuhan, dan celah cakupan pengujian sejak fase perancangan sebelum kode ditulis maupun dieksekusi.
+  Memperbaiki kesalahan seperti hilangnya tahap persetujuan konsolidasi amandemen atau absennya pengecekan kepemilikan repositori pada dokumen spesifikasi dan _test case_ hanya membutuhkan revisi dokumen dan desain alur, sehingga jauh lebih murah dan cepat dibandingkan harus melakukan _refactoring_ struktur basis data, _endpoint_ REST API, dan antarmuka setelah aplikasi selesai dibangun.
+
++ *Apa yang dapat diidentifikasi oleh _static testing_ yang mungkin tidak teridentifikasi secara dini oleh pengujian berbasis eksekusi?*
+
+  _Static testing_ dapat mengungkap kesalahan pada hasil yang diharapkan itu sendiri dan kasus uji yang tidak ada.
+  Pengujian eksekusi membandingkan perilaku aplikasi dengan hasil yang diharapkan pada kasus uji.
+  Jika hasil yang diharapkan keliru, misalnya TC16 atau TC13, aplikasi yang berperilaku sesuai kasus uji tetap lulus meskipun menyimpang dari R8 dan R10.
+  Pengujian eksekusi juga hanya menjalankan kasus uji yang ada.
+  Alur tanpa kasus uji, seperti Kelola Peran Pengguna, Moderasi Konten, dan Atur Visibilitas Entri tidak ikut diuji, sehingga ketiadaannya tidak terlihat dari hasil eksekusi.
+
+= Desain Prototipe
 
 TODO

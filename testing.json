@@ -1,0 +1,609 @@
+{
+  "persyaratan_yang_diamati": [
+    {
+      "id": "R1",
+      "kebutuhan": "Calon pengguna dapat mendaftarkan akun baru (validasi data unik & penetapan peran awal), pengguna masuk menggunakan kredensial valid (dengan penguncian akun sementara jika gagal mencapai batas percobaan), dan keluar dengan mengakhiri sesi serta menghapus token perangkat.",
+      "kasus_uji_tercakup": [
+        "TC01",
+        "TC02",
+        "TC03"
+      ],
+      "catatan_tinjauan": "Skenario berhasil terdaftar dan keluar tercakup (TC01, TC03). Masuk dengan kredensial valid belum memiliki kasus uji. Batas percobaan gagal _login_ dan penguncian akun sementara belum diuji, begitu pula pendaftaran dengan data yang sudah terdaftar."
+    },
+    {
+      "id": "R2",
+      "kebutuhan": "Sistem memvalidasi token sesi dan memeriksa izin peran (Mahasiswa, Dosen/Ahli, Admin) sebelum mengizinkan akses fungsi, serta Admin dapat menetapkan atau mencabut peran pengguna disertai sinkronisasi sesi aktif.",
+      "kasus_uji_tercakup": [
+        "TC04"
+      ],
+      "catatan_tinjauan": "Hanya mencakup penolakan akses akibat sesi tidak valid (TC04). Pengelolaan peran oleh Admin (tetapkan/cabut peran & pembaruan sesi aktif) belum memiliki kasus uji (F02)."
+    },
+    {
+      "id": "R3",
+      "kebutuhan": "Pengguna terotorisasi dapat mencari UU berdasarkan kueri, filter, dan pengurutan hasil, serta melihat metadata UU, status keberlakuan, dan mengunduh berkas PDF asli.",
+      "kasus_uji_tercakup": [
+        "TC05",
+        "TC06"
+      ],
+      "catatan_tinjauan": "Alur utama pencarian dan unduh PDF asli tercakup. Perlu penambahan skenario pencarian dengan hasil nihil (F12)."
+    },
+    {
+      "id": "R4",
+      "kebutuhan": "Pengguna dapat membaca teks konsolidasi UU lengkap dengan panel navigasi struktur bab/pasal serta menautkan/mengklik rujukan antar pasal.",
+      "kasus_uji_tercakup": [
+        "TC07"
+      ],
+      "catatan_tinjauan": "Tercakup oleh TC07, tetapi langkah pengujian pada TC07 masih ambigu karena tidak merinci perilaku klik rujukan pasal maupun panel navigasi bab/pasal."
+    },
+    {
+      "id": "R5",
+      "kebutuhan": "Pengguna dapat melihat linimasa amandemen per tahun, penandaan warna perubahan (antara dihapus dengan disisipkan/direvisi), _sidebar_ detail riwayat, perbandingan versi pasal berdampingan (_side-by-side diff_), serta graf visualisasi relasi UU.",
+      "kasus_uji_tercakup": [
+        "TC08"
+      ],
+      "catatan_tinjauan": "Alur utama penandaan warna dan _side-by-side diff_ tercakup pada TC08, namun cabang pemilihan tahun linimasa dan visualisasi graf relasi UU belum diuji secara terpisah (F13)."
+    },
+    {
+      "id": "R6",
+      "kebutuhan": "Pengguna dapat membuat, mengubah, melihat, memberikan penanda (_bookmark_), dan menghapus catatan anotasi pribadi pada pasal tertentu (dengan konfirmasi penghapusan).",
+      "kasus_uji_tercakup": [
+        "TC09"
+      ],
+      "catatan_tinjauan": "TC09 hanya menguji pembuatan anotasi baru; alur ubah anotasi, beri penanda pasal, dan konfirmasi/pembatalan hapus anotasi belum tercakup."
+    },
+    {
+      "id": "R7",
+      "kebutuhan": "Admin dapat mengimpor PDF UU serta memperbarui metadata UU dengan pencatatan riwayat perubahan.",
+      "kasus_uji_tercakup": [
+        "TC10",
+        "TC11"
+      ],
+      "catatan_tinjauan": "Alur normal impor dokumen dan ubah metadata tercakup. Skenario negatif PDF gagal diuraikan dan koreksi kesalahan metadata perlu ditambahkan (F14)."
+    },
+    {
+      "id": "R8",
+      "kebutuhan": "Admin mendaftarkan amandemen serta menghapus dokumen UU setelah pemeriksaan keterkaitan dan konfirmasi hapus.",
+      "kasus_uji_tercakup": [
+        "TC12",
+        "TC13"
+      ],
+      "catatan_tinjauan": "TC12 memiliki _expected result_ yang salah karena melewati tahap tinjauan/persetujuan hasil konsolidasi oleh Admin. TC13 melewatkan pemeriksaan keterkaitan dan konfirmasi penghapusan dokumen UU. Cabang tanpa perubahan dan pembatalan hapus belum diuji."
+    },
+    {
+      "id": "R9",
+      "kebutuhan": "Pengguna dapat menjelajahi diskusi, menyaring _thread_ berdasarkan kategori hukum, membuat _thread_ baru, melihat isi _thread_ beserta urutan komentar, serta mengirim komentar setelah validasi isi.",
+      "kasus_uji_tercakup": [
+        "TC14",
+        "TC15"
+      ],
+      "catatan_tinjauan": "Alur utama pembuatan _thread_ dan pengiriman komentar tercakup. Perlu penambahan uji validasi gagal untuk isi _thread_/komentar kosong dan jelajah kategori kosong (F15)."
+    },
+    {
+      "id": "R10",
+      "kebutuhan": "Pengguna dapat melakukan _upvote_/batal _upvote_ pada komentar pengguna lain (ditolak jika komentar sendiri), Dosen/Ahli dapat memverifikasi argumen hukum dan menyematkan lencana verifikasi, serta pengguna dapat melaporkan konten bermasalah untuk ditinjau/dihapus oleh Admin.",
+      "kasus_uji_tercakup": [
+        "TC16",
+        "TC17"
+      ],
+      "catatan_tinjauan": "TC16 memiliki _expected result_ yang keliru terkait _upvote_ komentar milik sendiri. Fitur moderasi konten belum tercakup. Cabang argumen tidak sesuai hukum dan penolakan non-Dosen/Ahli belum diuji."
+    },
+    {
+      "id": "R11",
+      "kebutuhan": "Pengguna dapat melihat poin reputasi, lencana, dan riwayat aktivitas diskusi, mengubah data profilnya, serta sistem menghitung poin reputasi dan memberikan lencana prestasi otomatis bila memenuhi syarat.",
+      "kasus_uji_tercakup": [
+        "TC18"
+      ],
+      "catatan_tinjauan": "Melihat dan mengubah profil tercakup, namun kondisi batas evaluasi kelayakan pemberian lencana prestasi otomatis belum diuji secara eksplisit (F16)."
+    },
+    {
+      "id": "R12",
+      "kebutuhan": "Pengguna dapat menambah entri studi kasus (dengan opsi lampiran catatan pasal dan analisis hukum), menjelajahi entri, serta hanya pemilik entri yang dapat mengubah, menghapus (dengan konfirmasi), atau mengatur visibilitas entri.",
+      "kasus_uji_tercakup": [
+        "TC19",
+        "TC20"
+      ],
+      "catatan_tinjauan": "TC20 memiliki _expected result_ keliru yang mengizinkan pengguna non-pemilik mengubah/menghapus entri. Pengaturan visibilitas entri dan pembatalan hapus dan jelajah tanpa entri juga belum diuji."
+    },
+    {
+      "id": "R13",
+      "kebutuhan": "Sistem memindai teks UU atau _thread_ untuk menyorot istilah Latin yang terdaftar, menampilkan _popup_ definisi saat istilah diklik, serta menyediakan pengelolaan istilah glosarium (tambah, ubah, hapus).",
+      "kasus_uji_tercakup": [
+        "TC21"
+      ],
+      "catatan_tinjauan": "TC21 hanya mencakup pemindaian dan penyorotan istilah Latin. Tampilan _popup_ definisi istilah dan pengelolaan istilah glosarium (tambah, ubah, hapus) pada submodul Kelola Glosarium belum memiliki kasus uji (F10)."
+    },
+    {
+      "id": "R14",
+      "kebutuhan": "Pengguna dapat meminta AI menjelaskan makna pasal/ringkasan amandemen, mencari regulasi dengan kueri AI, menemukan kasus serupa (dan menyimpannya ke repositori), disertai pemeriksaan kuota penggunaan AI, pemanfaatan _cache_, penyertaan _disclaimer_ AI, dan pelaporan jawaban AI keliru.",
+      "kasus_uji_tercakup": [
+        "TC22"
+      ],
+      "catatan_tinjauan": "TC22 hanya mencakup penjelasan pasal dasar. Pemeriksaan batas kuota AI, penyertaan _disclaimer_ non-nasihat hukum resmi, pencarian kasus serupa, dan pelaporan jawaban AI keliru belum tercakup (F11)."
+    }
+  ],
+  "skenario_uji": [
+    {
+      "id": "TC01",
+      "skenario_uji": "Calon pengguna mengisi formulir pendaftaran akun dengan _email_/data valid yang belum terdaftar.",
+      "hasil_yang_diharapkan": "Akun berhasil dibuat, peran awal ditetapkan, dan konfirmasi pembuatan akun ditampilkan.",
+      "penilaian_komentar_penguji": "Sesuai dengan R1."
+    },
+    {
+      "id": "TC02",
+      "skenario_uji": "Pengguna memasukkan kata sandi yang salah berulang kali pada halaman masuk (_login_).",
+      "hasil_yang_diharapkan": "Sistem menampilkan pesan kredensial salah dan pengguna dapat terus mencoba masuk tanpa batas.",
+      "penilaian_komentar_penguji": "Tidak sesuai dengan R1, seharusnya akun akan dikunci sementara jika percobaan melebihi batas."
+    },
+    {
+      "id": "TC03",
+      "skenario_uji": "Pengguna yang sedang masuk menekan tombol keluar (_logout_).",
+      "hasil_yang_diharapkan": "Sesi diakhiri di server, token sesi dihapus dari perangkat, dan pengguna diarahkan ke halaman masuk.",
+      "penilaian_komentar_penguji": "Sesuai dengan R1."
+    },
+    {
+      "id": "TC04",
+      "skenario_uji": "Pengguna tanpa token sesi yang valid atau sudah kedaluwarsa mencoba mengakses halaman forum diskusi dan repositori.",
+      "hasil_yang_diharapkan": "Akses ditolak dengan pesan sesi tidak valid.",
+      "penilaian_komentar_penguji": "Sesuai dengan R2, namun belum mencakup pengujian peran tidak berhak dan kelola peran Admin (F02)."
+    },
+    {
+      "id": "TC05",
+      "skenario_uji": "Pengguna memasukkan nomor, tahun, dan kata kunci UU pada fitur pencarian dengan filter jenis peraturan.",
+      "hasil_yang_diharapkan": "Sistem mengurai kueri, menerapkan filter, mengurutkan hasil, dan menampilkan daftar UU yang cocok.",
+      "penilaian_komentar_penguji": "Sesuai dengan R3."
+    },
+    {
+      "id": "TC06",
+      "skenario_uji": "Pengguna membuka halaman detail suatu UU dan menekan tombol unduh PDF asli.",
+      "hasil_yang_diharapkan": "Metadata UU dan status keberlakuan ditampilkan, serta berkas PDF asli terunduh ke perangkat pengguna.",
+      "penilaian_komentar_penguji": "Sesuai dengan R3."
+    },
+    {
+      "id": "TC07",
+      "skenario_uji": "Pengguna membuka halaman baca teks UU dan berinteraksi dengan elemen bacaan.",
+      "hasil_yang_diharapkan": "Teks konsolidasi UU ditampilkan beserta fitur navigasi dan rujukan antar pasal.",
+      "penilaian_komentar_penguji": "Sebagian sesuai dengan R4, namun belum dijelaskan apakah pengguna mengklik bab/pasal pada panel struktur atau mengklik tautan rujukan antar pasal."
+    },
+    {
+      "id": "TC08",
+      "skenario_uji": "Pengguna membuka mode lacak amandemen pada UU yang mengalami perubahan dan mengklik teks pasal yang ditandai warna.",
+      "hasil_yang_diharapkan": "Teks yang dihapus dan disisipkan/direvisi ditandai warna berbeda, lalu _sidebar_ menampilkan riwayat perubahan, sumber UU pengubah, dan komparasi pasal berdampingan.",
+      "penilaian_komentar_penguji": "Sesuai dengan R5."
+    },
+    {
+      "id": "TC09",
+      "skenario_uji": "Pengguna memilih satu pasal pada teks UU dan menambahkan catatan anotasi baru.",
+      "hasil_yang_diharapkan": "Catatan anotasi tersimpan pada pasal tersebut dan ditampilkan kembali saat pasal dibuka.",
+      "penilaian_komentar_penguji": "Sesuai dengan R6 (sebagian), namun belum menguji ubah anotasi, beri penanda pasal, dan konfirmasi hapus anotasi."
+    },
+    {
+      "id": "TC10",
+      "skenario_uji": "Admin mengunggah berkas PDF UU yang valid beserta metadata lengkap.",
+      "hasil_yang_diharapkan": "PDF berhasil diuraikan, struktur dokumen diekstrak, metadata tervalidasi, dan dokumen UU diterbitkan bagi pengguna.",
+      "penilaian_komentar_penguji": "Sesuai dengan R7."
+    },
+    {
+      "id": "TC11",
+      "skenario_uji": "Admin mengubah metadata dokumen UU dengan data pembaruan yang valid.",
+      "hasil_yang_diharapkan": "Perubahan metadata tersimpan dan riwayat perubahan metadata tercatat di sistem.",
+      "penilaian_komentar_penguji": "Sesuai dengan R7."
+    },
+    {
+      "id": "TC12",
+      "skenario_uji": "Admin menautkan UU pengubah ke UU induk pada proses pendaftaran amandemen.",
+      "hasil_yang_diharapkan": "Sistem menghitung selisih teks, menyusun teks konsolidasi, dan langsung memperbarui status keberlakuan UU menjadi terbit tanpa tinjauan ulang.",
+      "penilaian_komentar_penguji": "Bertentangan dengan R8, di mana sistem wajib mengirim hasil konsolidasi untuk ditinjau terlebih dahulu dan menunggu persetujuan Admin sebelum memperbarui status keberlakuan."
+    },
+    {
+      "id": "TC13",
+      "skenario_uji": "Admin memilih suatu dokumen UU dan menekan tombol hapus dokumen UU.",
+      "hasil_yang_diharapkan": "Dokumen UU langsung terhapus permanen dari basis data tanpa konfirmasi tambahan.",
+      "penilaian_komentar_penguji": "Bertentangan dengan R8 yang mewajibkan pemeriksaan keterkaitan (amandemen, anotasi, rujukan forum), permintaan konfirmasi hapus kepada Admin, dan pembaruan relasi UU terkait."
+    },
+    {
+      "id": "TC14",
+      "skenario_uji": "Pengguna memilih kategori hukum pada forum diskusi lalu membuat _thread_ baru (termasuk memilih tipe _thread_) dengan menautkan rujukan UU.",
+      "hasil_yang_diharapkan": "Sistem menampilkan daftar diskusi sesuai kategori, menautkan rujukan UU yang dipilih, memvalidasi isi _thread_, menerbitkan _thread_, dan menambahkan poin reputasi.",
+      "penilaian_komentar_penguji": "Sesuai dengan R9."
+    },
+    {
+      "id": "TC15",
+      "skenario_uji": "Pengguna membuka _thread_ diskusi dan mengirimkan komentar dengan isi teks yang valid.",
+      "hasil_yang_diharapkan": "Isi _thread_ dan urutan komentar tampil, komentar baru tervalidasi, tersimpan di _thread_, dan penulis memperoleh poin reputasi.",
+      "penilaian_komentar_penguji": "Sesuai dengan R9."
+    },
+    {
+      "id": "TC16",
+      "skenario_uji": "Pengguna menekan tombol _upvote_ pada komentar yang ditulis oleh dirinya sendiri.",
+      "hasil_yang_diharapkan": "Status _upvote_ komentar bertambah dan poin reputasi pengguna bertambah.",
+      "penilaian_komentar_penguji": "Bertentangan dengan R10. Pengguna dilarang melakukan _upvote_ pada komentarnya sendiri."
+    },
+    {
+      "id": "TC17",
+      "skenario_uji": "Pengguna dengan peran Dosen/Ahli meninjau argumen hukum pada _thread_ diskusi dan menyatakan argumen sesuai hukum.",
+      "hasil_yang_diharapkan": "Argumen ditandai terverifikasi, lencana terverifikasi dilampirkan pada komentar, dan penulis argumen mendapatkan poin reputasi.",
+      "penilaian_komentar_penguji": "Sesuai dengan R10."
+    },
+    {
+      "id": "TC18",
+      "skenario_uji": "Pengguna membuka halaman profil dan memperbarui informasi biodata profil dengan data valid.",
+      "hasil_yang_diharapkan": "Halaman profil menampilkan poin reputasi, lencana, dan riwayat aktivitas diskusi, serta perubahan biodata profil berhasil disimpan.",
+      "penilaian_komentar_penguji": "Sesuai dengan R11."
+    },
+    {
+      "id": "TC19",
+      "skenario_uji": "Pengguna menambahkan entri studi kasus baru ke dalam repositori digital dengan melampirkan catatan pasal dan analisis hukum.",
+      "hasil_yang_diharapkan": "Entri studi kasus beserta lampiran catatan pasal dan analisis hukum tersimpan di repositori pengguna.",
+      "penilaian_komentar_penguji": "Sesuai dengan R12."
+    },
+    {
+      "id": "TC20",
+      "skenario_uji": "Pengguna A (bukan pemilik entri) mengirimkan permintaan untuk mengubah atau menghapus entri repositori milik Pengguna B.",
+      "hasil_yang_diharapkan": "Sistem memproses perubahan atau penghapusan entri repositori milik Pengguna B.",
+      "penilaian_komentar_penguji": "Bertentangan dengan R12. Perubahan atau penghapusan seharusnya ditolak karena bukan pemilik entri repositori."
+    },
+    {
+      "id": "TC21",
+      "skenario_uji": "Pengguna membuka teks UU atau _thread_ diskusi yang mengandung istilah Latin yang terdaftar di glosarium.",
+      "hasil_yang_diharapkan": "Sistem memindai teks dan menyorot istilah Latin yang terdeteksi agar dapat diklik pengguna.",
+      "penilaian_komentar_penguji": "Sesuai dengan R13, namun belum mencakup uji klik _popup_ definisi dan kelola glosarium."
+    },
+    {
+      "id": "TC22",
+      "skenario_uji": "Pengguna membuka fitur Asisten Riset AI pada suatu pasal UU dan meminta penjelasan makna pasal tersebut.",
+      "hasil_yang_diharapkan": "Sistem memproses permintaan AI dan menampilkan penjelasan makna pasal kepada pengguna.",
+      "penilaian_komentar_penguji": "Sesuai dengan R14, namun belum menguji pemeriksaan kuota penggunaan AI, penyertaan _disclaimer_ AI, pencarian kasus serupa, maupun pelaporan jawaban AI keliru."
+    }
+  ],
+  "temuan_static_review": [
+    {
+      "id": "F01",
+      "kebutuhan_kasus_uji_terkait": "R1/TC02",
+      "tipe_temuan": "Hasil yang diharapkan keliru & kondisi batas hilang",
+      "deskripsi": "TC02 menyatakan pengguna dapat terus mencoba _login_ tanpa batas saat kredensial salah. Seharusnya sistem memeriksa kondisi percobaan di bawah batas percobaan dan menolak _login_ sementara (akun dikunci sementara) jika batas terlampaui.",
+      "saran_perbaikan": "Ubah _expected result_ TC02 agar mencerminkan penolakan _login_ sementara ketika jumlah percobaan gagal mencapai batas maksimum, serta akun dikunci sementara."
+    },
+    {
+      "id": "F02",
+      "kebutuhan_kasus_uji_terkait": "R2/TC04",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Tidak ada kasus uji yang memverifikasi penolakan akses akibat peran tidak berhak maupun pengelolaan peran pengguna.",
+      "saran_perbaikan": "Tambahkan kasus uji positif dan negatif untuk kontrol akses berbasis peran, serta perubahan peran pengguna oleh Admin."
+    },
+    {
+      "id": "F03",
+      "kebutuhan_kasus_uji_terkait": "R4/TC07",
+      "tipe_temuan": "Skenario yang ambigu",
+      "deskripsi": "TC07 hanya menyebut \"berinteraksi dengan elemen bacaan\" tanpa mendefinisikan langkah konkret untuk membuka panel navigasi bab/pasal maupun mengklik tautan rujukan antar pasal.",
+      "saran_perbaikan": "Pisahkan atau perjelas langkah pada TC07 menjadi aksi spesifik: memilih bab/pasal pada panel struktur dokumen dan memverifikasi perpindahan fokus bacaan, serta mengklik tautan rujukan pasal lain dalam naskah."
+    },
+    {
+      "id": "F04",
+      "kebutuhan_kasus_uji_terkait": "R6/TC09",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "TC09 hanya mencakup pembuatan anotasi baru, tetapi melewatkan pengujian mengubah isi anotasi, memberikan penanda (_bookmark_) pasal, serta mekanisme konfirmasi dan pembatalan penghapusan anotasi.",
+      "saran_perbaikan": "Tambahkan skenario uji untuk pengubahan catatan anotasi, pemberian penanda pasal, serta penghapusan anotasi."
+    },
+    {
+      "id": "F05",
+      "kebutuhan_kasus_uji_terkait": "R8/TC12",
+      "tipe_temuan": "Hasil yang diharapkan keliru",
+      "deskripsi": "TC12 mengharapkan sistem langsung menerbitkan perubahan status keberlakuan setelah menghitung selisih teks amandemen. Sistem wajib mengirimkan hasil konsolidasi kepada Admin untuk ditinjau dan menunggu persetujuan atau koreksi sebelum memperbarui status keberlakuan. Publikasi tanpa verifikasi berisiko menampilkan status keberlakuan yang belum diverifikasi Admin.",
+      "saran_perbaikan": "Perbaiki _expected result_ TC12 agar berhenti pada status menunggu tinjauan Admin, lalu tambahkan kasus uji persetujuan dan koreksi hasil konsolidasi oleh Admin."
+    },
+    {
+      "id": "F06",
+      "kebutuhan_kasus_uji_terkait": "R8/TC13",
+      "tipe_temuan": "Hasil yang diharapkan keliru & cakupan hilang",
+      "deskripsi": "TC13 menyatakan dokumen UU langsung terhapus permanen tanpa konfirmasi. Seharusnya sistem wajib memeriksa keterkaitan dokumen (amandemen, anotasi, rujukan forum), meminta konfirmasi penghapusan dari Admin, dan memperbarui relasi UU terkait jika dikonfirmasi.",
+      "saran_perbaikan": "Perbaiki _expected result_ TC13 untuk memverifikasi munculnya peringatan keterkaitan dokumen dan dialog konfirmasi hapus, serta pengujian pembaruan relasi UU setelah konfirmasi."
+    },
+    {
+      "id": "F07",
+      "kebutuhan_kasus_uji_terkait": "R10 / TC16",
+      "tipe_temuan": "Hasil yang diharapkan keliru",
+      "deskripsi": "TC16 mengharapkan sistem menambah skor _upvote_ dan poin reputasi ketika pengguna melakukan _upvote_ pada komentar miliknya sendiri. Hal ini melanggar aturan bisnis pada R10 yang secara eksplisit menolak _self-upvote_.",
+      "saran_perbaikan": "Ubah _expected result_ TC16 menjadi: sistem menolak permintaan _upvote_ dan poin reputasi tidak bertambah. Tambahkan skenario terpisah untuk _upvote_ dan pencabutan _upvote_ pada komentar milik pengguna lain."
+    },
+    {
+      "id": "F08",
+      "kebutuhan_kasus_uji_terkait": "R10",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Seluruh submodul Moderasi Konten pada R10 mulai dari pelaporan konten bermasalah oleh pengguna, peninjauan oleh Admin, hingga keputusan penghapusan konten atau pengabaian laporan sama sekali belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji untuk pelaporan konten forum oleh pengguna serta tindak lanjut moderasi oleh Admin."
+    },
+    {
+      "id": "F09",
+      "kebutuhan_kasus_uji_terkait": "R12/TC20",
+      "tipe_temuan": "Hasil yang diharapkan keliru",
+      "deskripsi": "TC20 mengizinkan non-pemilik mengubah atau menghapus entri repositori milik pengguna lain. Padahal R12 mewajibkan pengecekan kepemilikan dan menolak aksi jika bukan pemilik.",
+      "saran_perbaikan": "Ubah _expected result_ TC20 menjadi penolakan akses, serta pisahkan pengubahan dengan penghapusan."
+    },
+    {
+      "id": "F10",
+      "kebutuhan_kasus_uji_terkait": "R13 / TC21",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Pengujian Modul Glosarium Latin baru mencakup deteksi dan penyorotan teks (TC21). Belum ada kasus uji untuk menampilkan _popup_ definisi saat istilah Latin diklik maupun pengelolaan data istilah glosarium (tambah, ubah, hapus istilah). Cabang \"Ditemukan istilah Latin?\" bernilai tidak juga belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji untuk klik istilah Latin yang menampilkan _popup_ definisi serta pengujian CRUD istilah pada submodul Kelola Glosarium."
+    },
+    {
+      "id": "F11",
+      "kebutuhan_kasus_uji_terkait": "R14/TC22",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "TC22 hanya menguji penjelasan makna pasal oleh AI dan belum menguji pemeriksaan kuota penggunaan AI, penyertaan _disclaimer_ bahwa jawaban AI bukan nasihat hukum resmi, pencarian dengan AI, pencarian kasus serupa, dan fitur pelaporan jawaban AI keliru.",
+      "saran_perbaikan": "Tambahkan skenario uji untuk penyertaan _disclaimer_ AI pada setiap respons, penolakan/batasan saat kuota AI habis, pencarian kasus serupa, serta pelaporan jawaban AI keliru."
+    },
+    {
+      "id": "F12",
+      "kebutuhan_kasus_uji_terkait": "R3/TC05, TC06",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Tidak ada kasus uji untuk pencarian tanpa hasil. Pada kondisi \"Ada hasil yang cocok?\" bernilai tidak, sistem menampilkan pesan hasil tidak ditemukan, dan pengguna dapat mengubah kueri.",
+      "saran_perbaikan": "Tambahkan kasus uji pencarian dengan kata kunci yang tidak cocok dengan dokumen mana pun, lalu pengubahan kueri dengan kata kunci valid."
+    },
+    {
+      "id": "F13",
+      "kebutuhan_kasus_uji_terkait": "R5/TC08",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "TC08 hanya menguji klik teks berwarna. Pemilihan tahun pada linimasa dan visualisasi graf relasi UU pada R5 belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji pemilihan tahun linimasa dan kasus uji pembukaan graf relasi UU."
+    },
+    {
+      "id": "F14",
+      "kebutuhan_kasus_uji_terkait": "R7/TC10, TC11",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Jalur negatif pada R7 belum diuji: PDF tidak terbaca, metadata tidak valid atau tidak lengkap, dan pembatalan impor. Jalur \"Metadata valid?\" bernilai tidak juga belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji untuk PDF tidak terbaca, daftar kesalahan metadata pada impor, pembatalan impor, dan daftar kesalahan metadata pada ubah metadata."
+    },
+    {
+      "id": "F15",
+      "kebutuhan_kasus_uji_terkait": "R9 / TC14, TC15",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Validasi gagal untuk isi _thread_ dan komentar pada R9 belum diuji. Jelajah kategori tanpa diskusi juga belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji isi _thread_ kosong, komentar kosong, dan kategori tanpa diskusi."
+    },
+    {
+      "id": "F16",
+      "kebutuhan_kasus_uji_terkait": "R11/ TC18",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Evaluasi \"Memenuhi syarat lencana baru?\" pada R11 belum diuji pada kedua cabangnya: lencana diberikan dan reputasi diperbarui tanpa lencana baru.",
+      "saran_perbaikan": "Tambahkan kasus uji untuk poin yang memenuhi syarat dan yang belum memenuhi syarat lencana."
+    },
+    {
+      "id": "F17",
+      "kebutuhan_kasus_uji_terkait": "R12 / TC19, TC20",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Submodul Atur Visibilitas Entri (R12) belum memiliki kasus uji, termasuk penolakan \"bukan pemilik\".",
+      "saran_perbaikan": "Tambahkan kasus uji pengubahan visibilitas oleh pemilik dan oleh non-pemilik."
+    },
+    {
+      "id": "F18",
+      "kebutuhan_kasus_uji_terkait": "R1, R11, R14 / TC02, TC18, TC22",
+      "tipe_temuan": "Kebutuhan tidak lengkap",
+      "deskripsi": "Nilai batas percobaan _login_ gagal, durasi penguncian akun, syarat lencana prestasi, dan besar kuota AI tidak ditetapkan. Akibatnya kondisi batas tidak dapat dirumuskan menjadi data uji dan hasil yang diharapkan yang pasti.",
+      "saran_perbaikan": "Klarifikasi nilai-nilai tersebut kepada penyusun kebutuhan, lalu cantumkan pada kebutuhan dan hasil yang diharapkan."
+    },
+    {
+      "id": "F19",
+      "kebutuhan_kasus_uji_terkait": "R1/TC01",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "TC01 hanya menguji data valid. Cabang \"Data valid dan belum terdaftar?\" bernilai tidak (R1) belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji pendaftaran dengan data yang sudah terdaftar."
+    },
+    {
+      "id": "F20",
+      "kebutuhan_kasus_uji_terkait": "R10 / TC17",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Cabang argumen tidak sesuai hukum dan penolakan akses non-Dosen/Ahli (R10) belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji untuk kedua cabang tersebut."
+    },
+    {
+      "id": "F21",
+      "kebutuhan_kasus_uji_terkait": "R1/TC01-TC03",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Tidak ada kasus uji masuk dengan kredensial valid. TC02 hanya menguji kredensial salah.",
+      "saran_perbaikan": "Tambahkan kasus uji masuk dengan kredensial valid, serta kredensial salah di bawah batas yang dilanjutkan kredensial benar."
+    },
+    {
+      "id": "F22",
+      "kebutuhan_kasus_uji_terkait": "R8/TC12, TC13",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Cabang \"Ada ketentuan yang berubah?\" bernilai tidak dan pembatalan hapus dokumen UU belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji amandemen tanpa perubahan dan pembatalan penghapusan dokumen UU."
+    },
+    {
+      "id": "F23",
+      "kebutuhan_kasus_uji_terkait": "R12 / TC19, TC20",
+      "tipe_temuan": "Cakupan pengujian hilang",
+      "deskripsi": "Pembatalan hapus entri dan jelajah repositori tanpa entri yang cocok belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji untuk kedua cabang tersebut."
+    }
+  ],
+  "tambahan_skenario_uji": [
+    {
+      "id": "D1",
+      "kebutuhan_terkait": "R1",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna memasukkan kredensial yang salah secara berulang hingga mencapai batas maksimum percobaan gagal pada halaman masuk.",
+      "hasil_yang_diharapkan": "Sistem menolak upaya masuk, mengunci akun sementara, dan menampilkan pesan pemberitahuan bahwa akun dikunci sementara."
+    },
+    {
+      "id": "D2",
+      "kebutuhan_terkait": "R1",
+      "skenario_kondisi_uji_yang_diusulkan": "Calon pengguna mengisi formulir pendaftaran dengan data yang sudah terdaftar (misalnya _email_), lalu memperbaikinya dengan data valid.",
+      "hasil_yang_diharapkan": "Pesan kesalahan validasi ditampilkan. Setelah data diperbaiki, akun dibuat dan peran awal ditetapkan."
+    },
+    {
+      "id": "D3",
+      "kebutuhan_terkait": "R2",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna dengan peran Mahasiswa mencoba mengakses fungsi khusus Admin (misalnya Impor Dokumen UU atau Kelola Peran Pengguna) menggunakan token sesi yang valid.",
+      "hasil_yang_diharapkan": "Sistem memvalidasi token sesi, mendeteksi izin peran tidak mencukupi, dan menolak akses dengan pesan \"Akses ditolak: izin tidak cukup\"."
+    },
+    {
+      "id": "D4",
+      "kebutuhan_terkait": "R2",
+      "skenario_kondisi_uji_yang_diusulkan": "Admin menetapkan peran baru (Dosen/Ahli) kepada akun pengguna yang sedang aktif masuk (_logged in_), kemudian mencabut kembali peran tersebut.",
+      "hasil_yang_diharapkan": "Peran pengguna diperbarui di basis data, hak akses pada sesi aktif pengguna tersinkronisasi secara langsung, dan konfirmasi perubahan peran dikirim ke Admin."
+    },
+    {
+      "id": "D5",
+      "kebutuhan_terkait": "R3",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna memasukkan kata kunci pencarian UU yang tidak cocok dengan dokumen mana pun, lalu mengubah kueri pencarian dengan kata kunci yang valid.",
+      "hasil_yang_diharapkan": "Sistem menampilkan pesan hasil tidak ditemukan pada kueri pertama, lalu memproses kueri baru dan menampilkan daftar UU yang cocok."
+    },
+    {
+      "id": "D6",
+      "kebutuhan_terkait": "R4",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna membuka halaman baca teks UU, memilih bab/pasal tertentu pada panel navigasi struktur dokumen, lalu mengklik tautan rujukan antar-pasal yang ada di dalam teks.",
+      "hasil_yang_diharapkan": "Tampilan bacaan berpindah fokus ke bab/pasal yang dipilih pada panel navigasi, dan klik tautan rujukan menampilkan/menautkan pasal rujukan terkait secara akurat."
+    },
+    {
+      "id": "D7",
+      "kebutuhan_terkait": "R5",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna membuka fitur Lacak Amandemen pada UU yang memiliki beberapa kali perubahan, memilih tahun tertentu pada linimasa amandemen, lalu membuka Graf Relasi UU.",
+      "hasil_yang_diharapkan": "Sistem mengelompokkan dan menampilkan teks versi UU sesuai tahun linimasa yang dipilih serta merender visualisasi graf relasi antar undang-undang terkait."
+    },
+    {
+      "id": "D8",
+      "kebutuhan_terkait": "R6",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna mengubah isi catatan anotasi pribadi dan memberikan penanda pada pasal.",
+      "hasil_yang_diharapkan": "Perubahan catatan dan penanda pasal tersimpan."
+    },
+    {
+      "id": "D9",
+      "kebutuhan_terkait": "R6",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna memilih hapus anotasi, lalu menekan Batal.",
+      "hasil_yang_diharapkan": "Penghapusan dibatalkan dan anotasi tetap ada."
+    },
+    {
+      "id": "D10",
+      "kebutuhan_terkait": "R6",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna memilih hapus anotasi, lalu menekan Konfirmasi Hapus.",
+      "hasil_yang_diharapkan": "Anotasi dihapus dari pasal dan konfirmasi ditampilkan."
+    },
+    {
+      "id": "D11",
+      "kebutuhan_terkait": "R7",
+      "skenario_kondisi_uji_yang_diusulkan": "Admin mengunggah berkas PDF UU yang rusak/tidak dapat dibaca, lalu mengunggah ulang berkas PDF valid namun dengan kolom metadata wajib yang tidak lengkap.",
+      "hasil_yang_diharapkan": "Sistem menampilkan pesan \"PDF tidak terbaca\" pada unggahan pertama, dan mengirimkan daftar kesalahan metadata pada unggahan kedua hingga metadata diperbaiki."
+    },
+    {
+      "id": "D12",
+      "kebutuhan_terkait": "R8",
+      "skenario_kondisi_uji_yang_diusulkan": "Admin meninjau hasil konsolidasi amandemen yang dikirim sistem, memilih opsi Koreksi Ketentuan, memperbaiki ketentuan, lalu menyetujui hasil konsolidasi.",
+      "hasil_yang_diharapkan": "Sistem menyusun ulang teks konsolidasi berdasarkan koreksi Admin, status keberlakuan UU induk dan UU pengubah diperbarui setelah Admin memberikan persetujuan, dan konfirmasi terdaftar dikirim."
+    },
+    {
+      "id": "D13",
+      "kebutuhan_terkait": "R8",
+      "skenario_kondisi_uji_yang_diusulkan": "Admin meminta penghapusan dokumen UU yang masih memiliki keterkaitan dengan amandemen, anotasi pengguna, dan rujukan _thread_ forum, lalu mengonfirmasi penghapusan.",
+      "hasil_yang_diharapkan": "Sistem memeriksa keterkaitan dokumen dan menampilkan peringatan beserta permintaan konfirmasi hapus; setelah dikonfirmasi, dokumen UU dihapus dan relasi UU terkait diperbarui."
+    },
+    {
+      "id": "D14",
+      "kebutuhan_terkait": "R9",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna menjelajahi kategori hukum yang belum memiliki diskusi.",
+      "hasil_yang_diharapkan": "Pesan belum ada diskusi ditampilkan."
+    },
+    {
+      "id": "D15",
+      "kebutuhan_terkait": "R9",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna mengirim komentar kosong.",
+      "hasil_yang_diharapkan": "Komentar ditolak dengan pesan kesalahan validasi."
+    },
+    {
+      "id": "D16",
+      "kebutuhan_terkait": "R10",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna lain meng-_upvote_ komentar, lalu mencabut _upvote_-nya.",
+      "hasil_yang_diharapkan": "_Upvote_ menambah status _upvote_ dan poin reputasi penulis. Pencabutan mengurangi status _upvote_ tanpa menambah poin baru."
+    },
+    {
+      "id": "D17",
+      "kebutuhan_terkait": "R10",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna melaporkan sebuah komentar forum yang bermasalah, lalu Admin meninjau laporan tersebut dan memutuskan konten melanggar aturan.",
+      "hasil_yang_diharapkan": "Laporan tercatat dan diteruskan ke Admin untuk ditinjau; setelah diputuskan melanggar aturan, sistem menghapus konten tersebut dan mengirimkan hasil tindak lanjut laporan."
+    },
+    {
+      "id": "D18",
+      "kebutuhan_terkait": "R10",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna dengan peran Dosen/Ahli menyatakan argumen tidak sesuai hukum.",
+      "hasil_yang_diharapkan": "Argumen tidak diverifikasi dan lencana verifikasi tidak dilampirkan."
+    },
+    {
+      "id": "D19",
+      "kebutuhan_terkait": "R10",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna tanpa peran Dosen/Ahli mencoba memverifikasi argumen.",
+      "hasil_yang_diharapkan": "Sistem akan menolak akses."
+    },
+    {
+      "id": "D20",
+      "kebutuhan_terkait": "R11",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna memperoleh poin reputasi yang memenuhi syarat lencana prestasi.",
+      "hasil_yang_diharapkan": "Lencana prestasi baru diberikan pada profil."
+    },
+    {
+      "id": "D21",
+      "kebutuhan_terkait": "R12",
+      "skenario_kondisi_uji_yang_diusulkan": "Pemilik entri mengubah visibilitas dari Privat menjadi Dibagikan.",
+      "hasil_yang_diharapkan": "Visibilitas diperbarui dan entri muncul saat pengguna lain menjelajahi repositori (R12)."
+    },
+    {
+      "id": "D22",
+      "kebutuhan_terkait": "R13",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna mengklik istilah Latin yang tersorot pada teks UU atau _thread_ diskusi.",
+      "hasil_yang_diharapkan": "Sistem menampilkan _popup_ definisi istilah Latin saat diklik (atau pesan definisi belum tersedia jika kosong)."
+    },
+    {
+      "id": "D23",
+      "kebutuhan_terkait": "R13",
+      "skenario_kondisi_uji_yang_diusulkan": "Admin menambah, mengubah, dan menghapus istilah Latin pada submodul Kelola Glosarium.",
+      "hasil_yang_diharapkan": "Admin melakukan perubahan/pengelolaan glosarium memvalidasi duplikasi dan memperbarui basis data istilah."
+    },
+    {
+      "id": "D24",
+      "kebutuhan_terkait": "R14",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna mengajukan permintaan AI saat kuota tersedia.",
+      "hasil_yang_diharapkan": "Respons AI tampil lengkap dengan _disclaimer_."
+    },
+    {
+      "id": "D25",
+      "kebutuhan_terkait": "R14",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna mengajukan permintaan AI saat kuota habis.",
+      "hasil_yang_diharapkan": "Permintaan ditolak dengan alasan kuota penggunaan AI habis."
+    },
+    {
+      "id": "D26",
+      "kebutuhan_terkait": "R14",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna melaporkan jawaban AI yang keliru.",
+      "hasil_yang_diharapkan": "Jawaban ditandai untuk ditinjau dan respons keliru dinonaktifkan dari _cache_."
+    },
+    {
+      "id": "D27",
+      "kebutuhan_terkait": "R14",
+      "skenario_kondisi_uji_yang_diusulkan": "Layanan AI tidak merespons dengan benar saat penjelasan pasal atau pencarian.",
+      "hasil_yang_diharapkan": "Pesan kegagalan ditampilkan (\"Gagal: layanan AI tidak tersedia\" atau \"Penjelasan gagal dibuat\")."
+    },
+    {
+      "id": "D28",
+      "kebutuhan_terkait": "R14",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna meminta hasil penjelasan atau kasus serupa disimpan ke repositori.",
+      "hasil_yang_diharapkan": "Hasil tersimpan sebagai entri repositori."
+    }
+  ],
+  "hasil_tinjauan": [
+    {
+      "pertanyaan": "Apakah seluruh kebutuhan telah tercakup oleh minimal satu kasus uji?",
+      "kesimpulan_dan_catatan": "Seluruh 14 kebutuhan tercakup oleh minimal satu kasus uji, tetapi cakupannya baru sebagian. Alur yang belum memiliki kasus uji antara lain masuk dengan kredensial valid (R1; F21), kelola peran pengguna (R2; F02), ubah/penanda/hapus anotasi (R6, F04), moderasi konten (R10, F08), atur visibilitas entri (R12, F17), _popup_ istilah dan kelola glosarium (R13, F10), serta pemeriksaan kuota, _cache_, _disclaimer_, ringkasan linimasa, pencarian dengan AI, kasus serupa, dan pelaporan jawaban keliru (R14, F11)."
+    },
+    {
+      "pertanyaan": "Apakah hasil yang diharapkan (_expected results_) sudah benar dan konsisten dengan kebutuhan?",
+      "kesimpulan_dan_catatan": "Tidak sepenuhnya. Ditemukan 5 kasus uji dengan _expected result_ yang bertentangan langsung dengan aturan bisnis TC02 (percobaan _login_ gagal tanpa batas dan tanpa penguncian akun sementara pada R1), TC12 (amandemen langsung diterbitkan tanpa tinjauan dan persetujuan Admin pada R8), TC13 (penghapusan dokumen UU tanpa pemeriksaan keterkaitan dan konfirmasi hapus pada R8), TC16 (memperbolehkan _self-upvote_ yang dilarang pada R10), serta TC20 (mengizinkan non-pemilik mengubah/menghapus entri repositori yang melanggar pengecekan kepemilikan pada R12)."
+    },
+    {
+      "pertanyaan": "Apakah skenario pengujian sudah jelas dan tidak ambigu?",
+      "kesimpulan_dan_catatan": "Sebagian besar jelas, namun TC07 tidak merinci langkah navigasi panel struktur dan klik rujukan antar pasal (R4; F03), dan TC21 tidak memuat aksi pengguna. TC14, TC15, TC18, serta TC20 menggabungkan beberapa proses atau aksi, sehingga sulit menentukan langkah yang menyebabkan kegagalan."
+    },
+    {
+      "pertanyaan": "Apakah skenario kondisi batas dan skenario negatif yang penting sudah disertakan?",
+      "kesimpulan_dan_catatan": "Belum memadai. Skenario negatif dan kondisi batas krusial masih banyak yang terlewat, antara lain batas maksimum percobaan _login_ gagal (R1; F1), penolakan akses akibat peran tidak berhak (R2; F2), pencarian UU/diskusi/repositori dengan hasil nihil (R3, R9, R12; F12, F15, F23), berkas PDF korup dan metadata tidak valid saat diimpor (R7; F14), validasi data tidak valid pada _thread_, komentar, dan istilah glosarium (duplikat atau definisi kosong) (R9, R13; F10, F15), pembatalan konfirmasi penghapusan anotasi, UU, dan entri (R6, R8, R12; F4, F22, F23), syarat kelayakan lencana prestasi (R11; F16), serta penolakan saat kuota penggunaan AI habis (R14; F11)."
+    }
+  ]
+}
