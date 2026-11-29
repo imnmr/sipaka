@@ -115,9 +115,9 @@ _Modul_ merujuk pada modul utama, yakni 8 bagian yang berada di paling atas (lev
 _Submodul_ merupakan turunan dari modul dan submodul yang lebih tinggi darinya.
 Berikut merupakan keterangan dari tanda visual pada setiap elemen yang digunakan:
 
-- Kotak berwarna *putih* melambangkan deklarasi modul/submodul biasa.
-- Kotak berwarna *biru* melambangkan dependensi terhadap submodul yang dideklarasikan di modul yang _sama_.
-- Kotak berwarna *merah* melambangkan dependensi terhadap submodul yang dideklarasikan di modul yang _berbeda_.
+- Kotak dengan warna _background_ *selain putih* dan _outline_ *selain abu-abu* melambangkan deklarasi modul/submodul yang digunakan oleh modul/submodul lain.
+- Kotak dengan warna _background_ *putih* dan _outline_ *selain abu-abu* melambangkan dependensi terhadap modul/submodul lain yang memiliki warna tersebut.
+- Kotak dengan warna _background_ *putih* dan _outline_ *abu-abu* melambangkan deklarasi modul/submodul biasa.
 
 #page(flipped: true)[
   == Kelola Akun & Akses
