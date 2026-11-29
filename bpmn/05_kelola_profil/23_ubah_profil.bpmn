@@ -63,7 +63,7 @@
       <bpmndi:BPMNShape id="mulai_di" bpmnElement="mulai">
         <dc:Bounds x="220" y="132" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="199" y="102" width="78" height="27" />
+          <dc:Bounds x="192" y="103" width="91" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="auth_di" bpmnElement="auth">
@@ -102,7 +102,7 @@
       <bpmndi:BPMNShape id="selesai_di" bpmnElement="selesai">
         <dc:Bounds x="1102" y="132" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1072" y="118" width="96" height="14" />
+          <dc:Bounds x="1072" y="116" width="96" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="d_profil_di" bpmnElement="d_profil">
@@ -115,7 +115,7 @@
         <di:waypoint x="238" y="490" />
         <di:waypoint x="238" y="168" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="235" y="343" width="90" height="14" />
+          <dc:Bounds x="235" y="468" width="90" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m-tolak-user_di" bpmnElement="m-tolak-user">
@@ -129,21 +129,21 @@
         <di:waypoint x="1120" y="168" />
         <di:waypoint x="1120" y="490" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1124" y="456" width="84" height="27" />
+          <dc:Bounds x="1121" y="461" width="96" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m-pesan-user_di" bpmnElement="m-pesan-user">
         <di:waypoint x="856" y="320" />
         <di:waypoint x="856" y="490" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="768" y="456" width="84" height="27" />
+          <dc:Bounds x="768" y="461" width="84" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="m-user-perbaiki_di" bpmnElement="m-user-perbaiki">
         <di:waypoint x="1020" y="490" />
         <di:waypoint x="1020" y="320" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="957" y="456" width="62" height="27" />
+          <dc:Bounds x="957" y="461" width="62" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="simpan-doa-1_di" bpmnElement="simpan-doa-1">

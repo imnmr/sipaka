@@ -1,4 +1,4 @@
-tok 0.5 "Impor Dokumen UU (Kelola Konten Hukum)"
+tok 0.1 "Impor Dokumen UU (Kelola Konten Hukum)"
 
 pool p "Impor Dokumen UU" process=impor_dokumen_uu
   send salah "Kirim daftar kesalahan metadata" message="Daftar kesalahan metadata"

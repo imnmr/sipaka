@@ -6,7 +6,7 @@ mulai 220 142 36 36
 mulai/label 207 111 62 27
 auth 306 120 100 80
 izin 456 135 50 50
-izin/label 437 118 87 14
+izin/label 429 118 103 14
 urai 556 120 100 80
 valid 956 120 100 80
 metaok 1106 135 50 50
@@ -17,8 +17,6 @@ terbaca/label 697 106 68 27
 struktur 806 120 100 80
 ulang 838 252 36 36
 ulang/label 805 222 102 27
-d_uu 981 265 50 50
-d_uu/label 969 320 74 27
 gagalbaca 681 340 100 80
 tunggu1 831 355 50 50
 batal 988 362 36 36
@@ -29,6 +27,8 @@ selesai 1482 142 36 36
 selesai/label 1440 111 120 27
 tolak 463 252 36 36
 tolak/label 383 261 74 14
+d_uu 981 265 50 50
+d_uu/label 969 320 74 27
 f-metaok-salah 1131 185 1131 320 1206 320
 f-metaok-salah/label 1135 199 28 14
 f-salah-koreksi 1306 320 1356 320
@@ -55,21 +55,21 @@ f-gagalbaca-tunggu1 781 380 831 380
 f-tunggu1-batal 881 380 988 380
 f-batal-dibatalkan 1024 380 1113 380
 admin 160 530 1420 70
+valid-dia-1 1006 265 1006 200
+terbit-doa-2 1206 186 1031 276
+m-admin-mulai 238 530 238 178
+m-admin-mulai/label 243 342 74 27
+m-tolak-admin 481 288 481 530
+m-tolak-admin/label 483 349 74 14
+m-gagalbaca-admin 731 420 731 530
+m-gagalbaca-admin/label 638 501 84 27
+m-admin-ulang 920 530 920 278 872 278
+m-admin-ulang/label 814 508 102 14
+m-admin-batal 1006 530 1006 398
+m-admin-batal/label 939 508 62 14
 m-salah-admin 1256 360 1256 530
 m-salah-admin/label 1163 501 89 27
 m-admin-koreksi 1406 530 1406 360
 m-admin-koreksi/label 1346 501 56 27
-m-admin-mulai 238 530 238 178
-m-admin-mulai/label 243 342 74 27
-valid-dia-1 1006 265 1006 200
-terbit-doa-2 1206 186 1031 276
-m-admin-ulang 920 530 920 278 872 278
-m-admin-ulang/label 814 508 102 14
-m-gagalbaca-admin 731 420 731 530
-m-gagalbaca-admin/label 638 501 84 27
-m-admin-batal 1006 530 1006 398
-m-admin-batal/label 939 508 62 14
 m-selesai-admin 1500 178 1500 530
 m-selesai-admin/label 1505 303 56 40
-m-tolak-admin 481 288 481 530
-m-tolak-admin/label 483 349 74 14

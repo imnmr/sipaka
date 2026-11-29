@@ -1,7 +1,7 @@
 tok-layout 1
 p 160 80 1030 340
 mulai 220 132 36 36
-mulai/label 199 102 77 27
+mulai/label 192 102 91 27
 auth 306 110 100 80
 izin 456 125 50 50
 izin/label 444 96 74 27
@@ -40,16 +40,16 @@ f-ok-pesan/label 836 189 28 14
 f-simpan-selesai 1006 150 1062 150
 f-pesan-perbaiki 881 280 906 280
 user 160 440 1030 70
+simpan-doa-1 1005 184 1115 262
 m-user-mulai 238 440 238 168
 m-user-mulai/label 239 375 87 27
-simpan-doa-1 1005 184 1115 262
 m-tolak-user 481 298 481 440
 m-tolak-user/label 482 375 54 27
 m-bukan-user 581 298 581 440
 m-bukan-user/label 583 375 74 27
+m-selesai-user 1080 168 1080 440
+m-selesai-user/label 985 375 93 27
 m-pesan-user 831 320 831 440
 m-pesan-user/label 734 375 91 27
 m-user-perbaiki 956 440 956 320
 m-user-perbaiki/label 895 375 56 27
-m-selesai-user 1080 168 1080 440
-m-selesai-user/label 985 375 93 27
