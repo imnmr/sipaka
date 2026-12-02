@@ -12,11 +12,11 @@
     },
     {
       "id": "R2",
-      "kebutuhan": "Sistem memvalidasi token sesi dan memeriksa izin peran (Mahasiswa, Dosen/Ahli, Admin) sebelum mengizinkan akses fungsi, serta Admin dapat menetapkan atau mencabut peran pengguna disertai sinkronisasi sesi aktif.",
+      "kebutuhan": "Sistem memvalidasi token sesi dan memeriksa izin peran (mahasiswa, dosen/ahli, admin) sebelum mengizinkan akses fungsi, serta admin dapat menetapkan atau mencabut peran pengguna disertai sinkronisasi sesi aktif.",
       "kasus_uji_tercakup": [
         "TC04"
       ],
-      "catatan_tinjauan": "Hanya mencakup penolakan akses akibat sesi tidak valid (TC04). Pengelolaan peran oleh Admin (tetapkan/cabut peran & pembaruan sesi aktif) belum memiliki kasus uji (F02)."
+      "catatan_tinjauan": "Hanya mencakup penolakan akses akibat sesi tidak valid (TC04). Pengelolaan peran oleh admin (tetapkan/cabut peran & pembaruan sesi aktif) belum memiliki kasus uji (F02)."
     },
     {
       "id": "R3",
@@ -67,7 +67,7 @@
         "TC12",
         "TC13"
       ],
-      "catatan_tinjauan": "TC12 memiliki _expected result_ yang salah karena melewati tahap tinjauan/persetujuan hasil konsolidasi oleh Admin. TC13 melewatkan pemeriksaan keterkaitan dan konfirmasi penghapusan dokumen UU. Cabang tanpa perubahan dan pembatalan hapus belum diuji."
+      "catatan_tinjauan": "TC12 memiliki _expected result_ yang salah karena melewati tahap tinjauan/persetujuan hasil konsolidasi oleh admin. TC13 melewatkan pemeriksaan keterkaitan dan konfirmasi penghapusan dokumen UU. Cabang tanpa perubahan dan pembatalan hapus belum diuji."
     },
     {
       "id": "R9",
@@ -80,12 +80,12 @@
     },
     {
       "id": "R10",
-      "kebutuhan": "Pengguna dapat melakukan _upvote_/batal _upvote_ pada komentar pengguna lain (ditolak jika komentar sendiri), Dosen/Ahli dapat memverifikasi argumen hukum dan menyematkan lencana verifikasi, serta pengguna dapat melaporkan konten bermasalah untuk ditinjau/dihapus oleh Admin.",
+      "kebutuhan": "Pengguna dapat melakukan _upvote_/batal _upvote_ pada komentar pengguna lain (ditolak jika komentar sendiri), dosen/ahli dapat memverifikasi argumen hukum dan menyematkan lencana verifikasi, serta pengguna dapat melaporkan konten bermasalah untuk ditinjau/dihapus oleh admin.",
       "kasus_uji_tercakup": [
         "TC16",
         "TC17"
       ],
-      "catatan_tinjauan": "TC16 memiliki _expected result_ yang keliru terkait _upvote_ komentar milik sendiri. Fitur moderasi konten belum tercakup. Cabang argumen tidak sesuai hukum dan penolakan non-Dosen/Ahli belum diuji."
+      "catatan_tinjauan": "TC16 memiliki _expected result_ yang keliru terkait _upvote_ komentar milik sendiri. Fitur moderasi konten belum tercakup. Cabang argumen tidak sesuai hukum dan penolakan non-dosen/ahli belum diuji."
     },
     {
       "id": "R11",
@@ -144,7 +144,7 @@
       "id": "TC04",
       "skenario_uji": "Pengguna tanpa token sesi yang valid atau sudah kedaluwarsa mencoba mengakses halaman forum diskusi dan repositori.",
       "hasil_yang_diharapkan": "Akses ditolak dengan pesan sesi tidak valid.",
-      "penilaian_komentar_penguji": "Sesuai dengan R2, namun belum mencakup pengujian peran tidak berhak dan kelola peran Admin (F02)."
+      "penilaian_komentar_penguji": "Sesuai dengan R2, namun belum mencakup pengujian peran tidak berhak dan kelola peran admin (F02)."
     },
     {
       "id": "TC05",
@@ -192,13 +192,13 @@
       "id": "TC12",
       "skenario_uji": "Admin menautkan UU pengubah ke UU induk pada proses pendaftaran amandemen.",
       "hasil_yang_diharapkan": "Sistem menghitung selisih teks, menyusun teks konsolidasi, dan langsung memperbarui status keberlakuan UU menjadi terbit tanpa tinjauan ulang.",
-      "penilaian_komentar_penguji": "Bertentangan dengan R8, di mana sistem wajib mengirim hasil konsolidasi untuk ditinjau terlebih dahulu dan menunggu persetujuan Admin sebelum memperbarui status keberlakuan."
+      "penilaian_komentar_penguji": "Bertentangan dengan R8, di mana sistem wajib mengirim hasil konsolidasi untuk ditinjau terlebih dahulu dan menunggu persetujuan admin sebelum memperbarui status keberlakuan."
     },
     {
       "id": "TC13",
       "skenario_uji": "Admin memilih suatu dokumen UU dan menekan tombol hapus dokumen UU.",
       "hasil_yang_diharapkan": "Dokumen UU langsung terhapus permanen dari basis data tanpa konfirmasi tambahan.",
-      "penilaian_komentar_penguji": "Bertentangan dengan R8 yang mewajibkan pemeriksaan keterkaitan (amandemen, anotasi, rujukan forum), permintaan konfirmasi hapus kepada Admin, dan pembaruan relasi UU terkait."
+      "penilaian_komentar_penguji": "Bertentangan dengan R8 yang mewajibkan pemeriksaan keterkaitan (amandemen, anotasi, rujukan forum), permintaan konfirmasi hapus kepada admin, dan pembaruan relasi UU terkait."
     },
     {
       "id": "TC14",
@@ -220,7 +220,7 @@
     },
     {
       "id": "TC17",
-      "skenario_uji": "Pengguna dengan peran Dosen/Ahli meninjau argumen hukum pada _thread_ diskusi dan menyatakan argumen sesuai hukum.",
+      "skenario_uji": "Pengguna dengan peran dosen/ahli meninjau argumen hukum pada _thread_ diskusi dan menyatakan argumen sesuai hukum.",
       "hasil_yang_diharapkan": "Argumen ditandai terverifikasi, lencana terverifikasi dilampirkan pada komentar, dan penulis argumen mendapatkan poin reputasi.",
       "penilaian_komentar_penguji": "Sesuai dengan R10."
     },
@@ -268,7 +268,7 @@
       "kebutuhan_kasus_uji_terkait": "R2/TC04",
       "tipe_temuan": "Cakupan pengujian hilang",
       "deskripsi": "Tidak ada kasus uji yang memverifikasi penolakan akses akibat peran tidak berhak maupun pengelolaan peran pengguna.",
-      "saran_perbaikan": "Tambahkan kasus uji positif dan negatif untuk kontrol akses berbasis peran, serta perubahan peran pengguna oleh Admin."
+      "saran_perbaikan": "Tambahkan kasus uji positif dan negatif untuk kontrol akses berbasis peran, serta perubahan peran pengguna oleh admin."
     },
     {
       "id": "F03",
@@ -288,14 +288,14 @@
       "id": "F05",
       "kebutuhan_kasus_uji_terkait": "R8/TC12",
       "tipe_temuan": "Hasil yang diharapkan keliru",
-      "deskripsi": "TC12 mengharapkan sistem langsung menerbitkan perubahan status keberlakuan setelah menghitung selisih teks amandemen. Sistem wajib mengirimkan hasil konsolidasi kepada Admin untuk ditinjau dan menunggu persetujuan atau koreksi sebelum memperbarui status keberlakuan. Publikasi tanpa verifikasi berisiko menampilkan status keberlakuan yang belum diverifikasi Admin.",
-      "saran_perbaikan": "Perbaiki _expected result_ TC12 agar berhenti pada status menunggu tinjauan Admin, lalu tambahkan kasus uji persetujuan dan koreksi hasil konsolidasi oleh Admin."
+      "deskripsi": "TC12 mengharapkan sistem langsung menerbitkan perubahan status keberlakuan setelah menghitung selisih teks amandemen. Sistem wajib mengirimkan hasil konsolidasi kepada admin untuk ditinjau dan menunggu persetujuan atau koreksi sebelum memperbarui status keberlakuan. Publikasi tanpa verifikasi berisiko menampilkan status keberlakuan yang belum diverifikasi admin.",
+      "saran_perbaikan": "Perbaiki _expected result_ TC12 agar berhenti pada status menunggu tinjauan admin, lalu tambahkan kasus uji persetujuan dan koreksi hasil konsolidasi oleh admin."
     },
     {
       "id": "F06",
       "kebutuhan_kasus_uji_terkait": "R8/TC13",
       "tipe_temuan": "Hasil yang diharapkan keliru & cakupan hilang",
-      "deskripsi": "TC13 menyatakan dokumen UU langsung terhapus permanen tanpa konfirmasi. Seharusnya sistem wajib memeriksa keterkaitan dokumen (amandemen, anotasi, rujukan forum), meminta konfirmasi penghapusan dari Admin, dan memperbarui relasi UU terkait jika dikonfirmasi.",
+      "deskripsi": "TC13 menyatakan dokumen UU langsung terhapus permanen tanpa konfirmasi. Seharusnya sistem wajib memeriksa keterkaitan dokumen (amandemen, anotasi, rujukan forum), meminta konfirmasi penghapusan dari admin, dan memperbarui relasi UU terkait jika dikonfirmasi.",
       "saran_perbaikan": "Perbaiki _expected result_ TC13 untuk memverifikasi munculnya peringatan keterkaitan dokumen dan dialog konfirmasi hapus, serta pengujian pembaruan relasi UU setelah konfirmasi."
     },
     {
@@ -309,8 +309,8 @@
       "id": "F08",
       "kebutuhan_kasus_uji_terkait": "R10",
       "tipe_temuan": "Cakupan pengujian hilang",
-      "deskripsi": "Seluruh submodul Moderasi Konten pada R10 mulai dari pelaporan konten bermasalah oleh pengguna, peninjauan oleh Admin, hingga keputusan penghapusan konten atau pengabaian laporan sama sekali belum diuji.",
-      "saran_perbaikan": "Tambahkan kasus uji untuk pelaporan konten forum oleh pengguna serta tindak lanjut moderasi oleh Admin."
+      "deskripsi": "Seluruh submodul Moderasi Konten pada R10 mulai dari pelaporan konten bermasalah oleh pengguna, peninjauan oleh admin, hingga keputusan penghapusan konten atau pengabaian laporan sama sekali belum diuji.",
+      "saran_perbaikan": "Tambahkan kasus uji untuk pelaporan konten forum oleh pengguna serta tindak lanjut moderasi oleh admin."
     },
     {
       "id": "F09",
@@ -393,7 +393,7 @@
       "id": "F20",
       "kebutuhan_kasus_uji_terkait": "R10 / TC17",
       "tipe_temuan": "Cakupan pengujian hilang",
-      "deskripsi": "Cabang argumen tidak sesuai hukum dan penolakan akses non-Dosen/Ahli (R10) belum diuji.",
+      "deskripsi": "Cabang argumen tidak sesuai hukum dan penolakan akses non-dosen/ahli (R10) belum diuji.",
       "saran_perbaikan": "Tambahkan kasus uji untuk kedua cabang tersebut."
     },
     {
@@ -434,14 +434,14 @@
     {
       "id": "D3",
       "kebutuhan_terkait": "R2",
-      "skenario_kondisi_uji_yang_diusulkan": "Pengguna dengan peran Mahasiswa mencoba mengakses fungsi khusus Admin (misalnya Impor Dokumen UU atau Kelola Peran Pengguna) menggunakan token sesi yang valid.",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna dengan peran mahasiswa mencoba mengakses fungsi khusus admin (misalnya Impor Dokumen UU atau Kelola Peran Pengguna) menggunakan token sesi yang valid.",
       "hasil_yang_diharapkan": "Sistem memvalidasi token sesi, mendeteksi izin peran tidak mencukupi, dan menolak akses dengan pesan \"Akses ditolak: izin tidak cukup\"."
     },
     {
       "id": "D4",
       "kebutuhan_terkait": "R2",
-      "skenario_kondisi_uji_yang_diusulkan": "Admin menetapkan peran baru (Dosen/Ahli) kepada akun pengguna yang sedang aktif masuk (_logged in_), kemudian mencabut kembali peran tersebut.",
-      "hasil_yang_diharapkan": "Peran pengguna diperbarui di basis data, hak akses pada sesi aktif pengguna tersinkronisasi secara langsung, dan konfirmasi perubahan peran dikirim ke Admin."
+      "skenario_kondisi_uji_yang_diusulkan": "admin menetapkan peran baru (dosen/ahli) kepada akun pengguna yang sedang aktif masuk (_logged in_), kemudian mencabut kembali peran tersebut.",
+      "hasil_yang_diharapkan": "Peran pengguna diperbarui di basis data, hak akses pada sesi aktif pengguna tersinkronisasi secara langsung, dan konfirmasi perubahan peran dikirim ke admin."
     },
     {
       "id": "D5",
@@ -489,7 +489,7 @@
       "id": "D12",
       "kebutuhan_terkait": "R8",
       "skenario_kondisi_uji_yang_diusulkan": "Admin meninjau hasil konsolidasi amandemen yang dikirim sistem, memilih opsi Koreksi Ketentuan, memperbaiki ketentuan, lalu menyetujui hasil konsolidasi.",
-      "hasil_yang_diharapkan": "Sistem menyusun ulang teks konsolidasi berdasarkan koreksi Admin, status keberlakuan UU induk dan UU pengubah diperbarui setelah Admin memberikan persetujuan, dan konfirmasi terdaftar dikirim."
+      "hasil_yang_diharapkan": "Sistem menyusun ulang teks konsolidasi berdasarkan koreksi admin, status keberlakuan UU induk dan UU pengubah diperbarui setelah admin memberikan persetujuan, dan konfirmasi terdaftar dikirim."
     },
     {
       "id": "D13",
@@ -518,19 +518,19 @@
     {
       "id": "D17",
       "kebutuhan_terkait": "R10",
-      "skenario_kondisi_uji_yang_diusulkan": "Pengguna melaporkan sebuah komentar forum yang bermasalah, lalu Admin meninjau laporan tersebut dan memutuskan konten melanggar aturan.",
-      "hasil_yang_diharapkan": "Laporan tercatat dan diteruskan ke Admin untuk ditinjau; setelah diputuskan melanggar aturan, sistem menghapus konten tersebut dan mengirimkan hasil tindak lanjut laporan."
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna melaporkan sebuah komentar forum yang bermasalah, lalu admin meninjau laporan tersebut dan memutuskan konten melanggar aturan.",
+      "hasil_yang_diharapkan": "Laporan tercatat dan diteruskan ke admin untuk ditinjau; setelah diputuskan melanggar aturan, sistem menghapus konten tersebut dan mengirimkan hasil tindak lanjut laporan."
     },
     {
       "id": "D18",
       "kebutuhan_terkait": "R10",
-      "skenario_kondisi_uji_yang_diusulkan": "Pengguna dengan peran Dosen/Ahli menyatakan argumen tidak sesuai hukum.",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna dengan peran dosen/ahli menyatakan argumen tidak sesuai hukum.",
       "hasil_yang_diharapkan": "Argumen tidak diverifikasi dan lencana verifikasi tidak dilampirkan."
     },
     {
       "id": "D19",
       "kebutuhan_terkait": "R10",
-      "skenario_kondisi_uji_yang_diusulkan": "Pengguna tanpa peran Dosen/Ahli mencoba memverifikasi argumen.",
+      "skenario_kondisi_uji_yang_diusulkan": "Pengguna tanpa peran dosen/ahli mencoba memverifikasi argumen.",
       "hasil_yang_diharapkan": "Sistem akan menolak akses."
     },
     {
@@ -595,7 +595,7 @@
     },
     {
       "pertanyaan": "Apakah hasil yang diharapkan (_expected results_) sudah benar dan konsisten dengan kebutuhan?",
-      "kesimpulan_dan_catatan": "Tidak sepenuhnya. Ditemukan 5 kasus uji dengan _expected result_ yang bertentangan langsung dengan aturan bisnis TC02 (percobaan _login_ gagal tanpa batas dan tanpa penguncian akun sementara pada R1), TC12 (amandemen langsung diterbitkan tanpa tinjauan dan persetujuan Admin pada R8), TC13 (penghapusan dokumen UU tanpa pemeriksaan keterkaitan dan konfirmasi hapus pada R8), TC16 (memperbolehkan _self-upvote_ yang dilarang pada R10), serta TC20 (mengizinkan non-pemilik mengubah/menghapus entri repositori yang melanggar pengecekan kepemilikan pada R12)."
+      "kesimpulan_dan_catatan": "Tidak sepenuhnya. Ditemukan 5 kasus uji dengan _expected result_ yang bertentangan langsung dengan aturan bisnis TC02 (percobaan _login_ gagal tanpa batas dan tanpa penguncian akun sementara pada R1), TC12 (amandemen langsung diterbitkan tanpa tinjauan dan persetujuan admin pada R8), TC13 (penghapusan dokumen UU tanpa pemeriksaan keterkaitan dan konfirmasi hapus pada R8), TC16 (memperbolehkan _self-upvote_ yang dilarang pada R10), serta TC20 (mengizinkan non-pemilik mengubah/menghapus entri repositori yang melanggar pengecekan kepemilikan pada R12)."
     },
     {
       "pertanyaan": "Apakah skenario pengujian sudah jelas dan tidak ambigu?",
